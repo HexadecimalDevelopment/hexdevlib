@@ -19,7 +19,12 @@ while userinput != "":
         students.add([userinput])
 
 print("Adjustments")
-pairs = students.group(2, [adjustments])
+
+if len(adjustments) == 2:
+    pairs = students.group(2, [adjustments])
+else:
+    pairs = students.group(2)
+
 random.shuffle(pairs)
 
 for pair in pairs:
