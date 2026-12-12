@@ -19,16 +19,24 @@ class Grouping[T]:
 
         if adjustments:
             for adjustment in adjustments:
+
+                if len(adjustment) != self.groupsize:
+                    raise IndexError("All adjustment sizes must be the same as the size of groups")
+                
                 if not isinstance(adjustment, list):  # make sure each adjustment is a valid list
-                    raise TypeError("adjustments must be a list of lists, one for each adjustment")
+                    raise TypeError("Adjustments must be a list of lists, one for each adjustment")
+                
                 for i in adjustment:
                     if i not in self.roster:  # check if each adjustment item is in the roster
                         raise ValueError(f"{i} is not in roster")
+                    
                     del ungrouped[ungrouped.index(i)]  # remove adjustment item from the ungrouped
+
                 self.groups.append(adjustment)  # append to groups
 
 
         while len(ungrouped) > 0:
+
             for i in range(0, self.groupsize):
                 choice = random.choice(ungrouped)  # pick a random item from the ungrouped
                 temp.append(choice)  # append it to the current group
