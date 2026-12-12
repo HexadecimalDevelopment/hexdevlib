@@ -1,3 +1,7 @@
+# class_pairs.py
+# A test for hexdevlib grouping
+# Used for pairing students in a classroom setting, with the option to assign 2 specific students by adding a space to the end of each student's name
+
 from hexdevlib import Grouping
 import random
 
