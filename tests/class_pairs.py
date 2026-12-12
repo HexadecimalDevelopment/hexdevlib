@@ -1,0 +1,26 @@
+from hexdevlib import Grouping
+import random
+
+userinput = None
+students = Grouping()
+adjustments = []
+
+print("Input the students. To end, use a blank line.")
+
+while userinput != "":
+    userinput = input("> ")
+
+    if userinput[-1:] == " ":
+        if len(adjustments) < 2:
+            adjustments.append(userinput[:-1])
+            students.add([userinput[:-1]])
+
+    elif userinput != "":
+        students.add([userinput])
+
+print("Adjustments")
+pairs = students.group(2, [adjustments])
+random.shuffle(pairs)
+
+for pair in pairs:
+    print(" - ".join(pair))
