@@ -12,7 +12,7 @@ adjustments = []
 print("Input the students. To end, use a blank line.")
 
 while userinput != "":
-    userinput = input("> ")
+    userinput = input(f"{len(students.roster) + 1}> ")
 
     if userinput[-1:] == " ":
         if len(adjustments) < 2:
