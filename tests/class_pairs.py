@@ -29,5 +29,6 @@ else:
 
 random.shuffle(pairs)
 
+print("\nResults:")
 for pair in pairs:
     print(" - ".join(pair))
