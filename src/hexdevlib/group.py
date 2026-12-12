@@ -20,7 +20,7 @@ class Grouping[T]:
         if adjustments:
             for adjustment in adjustments:
 
-                if len(adjustment) != self.groupsize:
+                if len(adjustment) != self.groupsize:  # check length of all adjustments
                     raise IndexError("All adjustment sizes must be the same as the size of groups")
                 
                 if not isinstance(adjustment, list):  # make sure each adjustment is a valid list
