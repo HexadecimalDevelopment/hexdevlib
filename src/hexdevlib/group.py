@@ -19,13 +19,13 @@ class Grouping[T]:
 
         if adjustments:
             for adjustment in adjustments:
-                if not isinstance(adjustment, list):
+                if not isinstance(adjustment, list):  # make sure each adjustment is a valid list
                     raise TypeError("adjustments must be a list of lists, one for each adjustment")
                 for i in adjustment:
-                    if i not in self.roster:
+                    if i not in self.roster:  # check if each adjustment item is in the roster
                         raise ValueError(f"{i} is not in roster")
-                    del ungrouped[ungrouped.index(i)]
-                self.groups.append(adjustment)
+                    del ungrouped[ungrouped.index(i)]  # remove adjustment item from the ungrouped
+                self.groups.append(adjustment)  # append to groups
 
 
         while len(ungrouped) > 0:
