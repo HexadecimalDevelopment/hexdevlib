@@ -18,8 +18,6 @@ while userinput != "":
     elif userinput != "":
         students.add([userinput])
 
-print("Adjustments")
-
 if len(adjustments) == 2:
     pairs = students.group(2, [adjustments])
 else:
